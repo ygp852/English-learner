@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#faf8f4" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="词境" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <title>词境 LexiSpark · 乱序背词与深度语境精学</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand" id="brandHome" role="button" tabindex="0">
+        <div class="brand-mark">词</div>
+        <div>
+          <h1 class="brand-title">词境 <span class="brand-en">LexiSpark</span></h1>
+          <p class="brand-sub">彻底乱序记忆 · 影视小说深度精学</p>
+        </div>
+      </div>
+
+      <nav class="desktop-nav" aria-label="主导航">
+        <button class="nav-btn active" data-tab="practice">⚡ 乱序刷词</button>
+        <button class="nav-btn" data-tab="deep">🔍 深度精学</button>
+        <button class="nav-btn" data-tab="decks">📚 词库管理</button>
+        <button class="nav-btn" data-tab="settings">⚙️ 设置与备份</button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn btn-sm btn-soft hidden" id="pwaInstallBtn" title="安装到手机桌面，像独立 App 一样全屏使用">
+          📲 装到桌面
+        </button>
+        <button class="icon-btn theme-toggle" id="themeToggleBtn" title="切换浅色/深色主题" aria-label="切换主题">
+          🌙
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 发现新版本时的温和更新横幅 -->
+  <div id="pwaUpdateBanner" class="update-banner hidden" role="status">
+    <span>✨ 检测到「词境」新版本，刷新即可启用最新功能（学习进度不会丢失）</span>
+    <button class="btn btn-sm btn-primary" id="pwaReloadBtn">立即升级</button>
+  </div>
+
+  <main id="appMain" class="app-main"></main>
+
+  <!-- 移动端底部导航 -->
+  <nav class="mobile-nav" aria-label="移动端导航">
+    <button class="mnav-btn active" data-tab="practice">
+      <span class="mnav-ico">⚡</span>
+      <span>乱序刷词</span>
+    </button>
+    <button class="mnav-btn" data-tab="deep">
+      <span class="mnav-ico">🔍</span>
+      <span>深度精学</span>
+    </button>
+    <button class="mnav-btn" data-tab="decks">
+      <span class="mnav-ico">📚</span>
+      <span>词库</span>
+    </button>
+    <button class="mnav-btn" data-tab="settings">
+      <span class="mnav-ico">⚙️</span>
+      <span>设置</span>
+    </button>
+  </nav>
+
+  <!-- 深度精学沉浸抽屉（可在刷词中途随时打开，不打断进度） -->
+  <div id="deepDrawerBackdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
+  <aside id="deepDrawer" class="deep-drawer hidden" aria-label="单词深度精学">
+    <div id="deepDrawerContent" class="drawer-inner"></div>
+  </aside>
+
+  <!-- 通用弹窗（串词成文等） -->
+  <div id="modalBackdrop" class="modal-backdrop hidden" aria-hidden="true">
+    <div id="modalDialog" class="modal-dialog" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <!-- 轻提示 Toast -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- 顺序加载脚本（兼容直接双击 file:// 打开与 HTTP 服务器） -->
+  <script src="./js/data/coreWords.js"></script>
+  <script src="./js/engine/storage.js"></script>
+  <script src="./js/engine/dictLookup.js"></script>
+  <script src="./js/engine/studyEngine.js"></script>
+  <script src="./js/engine/aiHelper.js"></script>
+  <script src="./js/ui/deepDrawer.js"></script>
+  <script src="./js/ui/practiceView.js"></script>
+  <script src="./js/ui/deepExploreView.js"></script>
+  <script src="./js/ui/decksView.js"></script>
+  <script src="./js/ui/settingsView.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
