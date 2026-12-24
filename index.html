@@ -27,6 +27,7 @@
 
       <nav class="desktop-nav" aria-label="主导航">
         <button class="nav-btn active" data-tab="practice">⚡ 乱序刷词</button>
+        <button class="nav-btn" data-tab="listening">🎧 磨耳朵</button>
         <button class="nav-btn" data-tab="deep">🔍 深度精学</button>
         <button class="nav-btn" data-tab="decks">📚 词库管理</button>
         <button class="nav-btn" data-tab="settings">⚙️ 设置与备份</button>
@@ -55,11 +56,15 @@
   <nav class="mobile-nav" aria-label="移动端导航">
     <button class="mnav-btn active" data-tab="practice">
       <span class="mnav-ico">⚡</span>
-      <span>乱序刷词</span>
+      <span>刷词</span>
+    </button>
+    <button class="mnav-btn" data-tab="listening">
+      <span class="mnav-ico">🎧</span>
+      <span>磨耳朵</span>
     </button>
     <button class="mnav-btn" data-tab="deep">
       <span class="mnav-ico">🔍</span>
-      <span>深度精学</span>
+      <span>精学</span>
     </button>
     <button class="mnav-btn" data-tab="decks">
       <span class="mnav-ico">📚</span>
@@ -87,12 +92,15 @@
 
   <!-- 顺序加载脚本（兼容直接双击 file:// 打开与 HTTP 服务器） -->
   <script src="./js/data/coreWords.js"></script>
+  <script src="./js/data/listeningLessons.js"></script>
   <script src="./js/engine/storage.js"></script>
   <script src="./js/engine/dictLookup.js"></script>
   <script src="./js/engine/studyEngine.js"></script>
+  <script src="./js/engine/listeningEngine.js"></script>
   <script src="./js/engine/aiHelper.js"></script>
   <script src="./js/ui/deepDrawer.js"></script>
   <script src="./js/ui/practiceView.js"></script>
+  <script src="./js/ui/listeningView.js"></script>
   <script src="./js/ui/deepExploreView.js"></script>
   <script src="./js/ui/decksView.js"></script>
   <script src="./js/ui/settingsView.js"></script>

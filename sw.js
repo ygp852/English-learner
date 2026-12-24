@@ -1,6 +1,6 @@
 // 老杨背单词 Service Worker
 // 策略：静态核心资源采用 Network-First（联网自动同步最新版本，断网无缝离线运行）
-const CACHE_NAME = 'lexispark-cache-v1.2.0';
+const CACHE_NAME = 'lexispark-cache-v1.3.0';
 
 const APP_SHELL = [
   './',
@@ -12,12 +12,15 @@ const APP_SHELL = [
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
   './js/data/coreWords.js',
+  './js/data/listeningLessons.js',
   './js/engine/storage.js',
   './js/engine/dictLookup.js',
   './js/engine/studyEngine.js',
+  './js/engine/listeningEngine.js',
   './js/engine/aiHelper.js',
   './js/ui/deepDrawer.js',
   './js/ui/practiceView.js',
+  './js/ui/listeningView.js',
   './js/ui/deepExploreView.js',
   './js/ui/decksView.js',
   './js/ui/settingsView.js',

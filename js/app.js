@@ -2,7 +2,7 @@
 window.LexiApp = window.LexiApp || {};
 
 (function (App) {
-  const APP_VERSION = '1.2.0';
+  const APP_VERSION = '1.3.0';
   let currentTab = 'practice';
   let deferredInstallPrompt = null;
   let swRegistration = null;
@@ -68,6 +68,7 @@ window.LexiApp = window.LexiApp || {};
     });
 
     if (tab === 'practice') App.PracticeView.render();
+    else if (tab === 'listening') App.ListeningView.render();
     else if (tab === 'deep') App.DeepExploreView.render();
     else if (tab === 'decks') App.DecksView.render();
     else if (tab === 'settings') App.SettingsView.render();
