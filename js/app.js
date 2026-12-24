@@ -2,7 +2,7 @@
 window.LexiApp = window.LexiApp || {};
 
 (function (App) {
-  const APP_VERSION = '1.1.0';
+  const APP_VERSION = '1.1.1';
   let currentTab = 'practice';
   let deferredInstallPrompt = null;
   let swRegistration = null;
@@ -95,7 +95,7 @@ window.LexiApp = window.LexiApp || {};
     deferredInstallPrompt = null;
     updateInstallButtonVisibility();
     if (choice && choice.outcome === 'accepted') {
-      showToast('🎉 已开始安装「词境」到你的桌面！');
+      showToast('🎉 已开始安装「老杨背单词」到你的桌面！');
       return true;
     }
     return false;
@@ -137,7 +137,7 @@ window.LexiApp = window.LexiApp || {};
     window.addEventListener('appinstalled', () => {
       deferredInstallPrompt = null;
       updateInstallButtonVisibility();
-      showToast('🎉 「词境」已安装到手机桌面！');
+      showToast('🎉 「老杨背单词」已安装到手机桌面！');
       if (currentTab === 'settings') App.SettingsView.render();
     });
 

@@ -42,7 +42,7 @@ window.LexiApp = window.LexiApp || {};
                 : '支持一键安装到安卓手机桌面（独立图标、全屏无地址栏、支持离线刷词，代码更新后自动升级）。'}
             </p>
           </div>
-          <span class="badge badge-primary">版本 v${esc(App.APP_VERSION || '1.1.0')}</span>
+          <span class="badge badge-primary">版本 v${esc(App.APP_VERSION || '1.1.1')}</span>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
           ${App.PWA && App.PWA.canInstall()
@@ -206,7 +206,7 @@ window.LexiApp = window.LexiApp || {};
       const a = document.createElement('a');
       const dateStr = new Date().toISOString().slice(0, 10);
       a.href = url;
-      a.download = `lexispark-backup-${dateStr}.json`;
+      a.download = `老杨背单词-备份-${dateStr}.json`;
       document.body.appendChild(a);
       a.click();
       a.remove();

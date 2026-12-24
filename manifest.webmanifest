@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "词境 LexiSpark · 乱序背词与深度精学",
-  "short_name": "词境",
+  "name": "老杨背单词 · 乱序背词与深度精学",
+  "short_name": "老杨背单词",
   "description": "彻底乱序看英译中刷词、纯英文自动查中文、影视小说深度语境精学。",
   "start_url": "./index.html",
   "scope": "./",
