@@ -2,7 +2,7 @@
 window.LexiApp = window.LexiApp || {};
 
 (function (App) {
-  const APP_VERSION = '1.1.1';
+  const APP_VERSION = '1.2.0';
   let currentTab = 'practice';
   let deferredInstallPrompt = null;
   let swRegistration = null;
