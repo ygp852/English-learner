@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>老杨背单词 · 解题思路现场汇报</title>
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --paper: #ffffff;
+      --ink: #171c26;
+      --muted: #525d70;
+      --line: #e4ddd0;
+      --indigo: #2e4fd4;
+      --indigo-soft: #eef2ff;
+      --indigo-border: #c5d1fa;
+      --amber: #b45309;
+      --amber-soft: #fef6e7;
+      --amber-border: #f8d48b;
+      --teal: #0b7a62;
+      --teal-soft: #e6f8f3;
+      --teal-border: #a3e4d3;
+      --rose: #c92a2a;
+      --rose-soft: #fff0f0;
+      --rose-border: #ffc9c9;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #141820;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .slide {
+      width: min(100vw, 177.78vh);
+      height: min(100vh, 56.25vw);
+      background: var(--bg);
+      color: var(--ink);
+      padding: 2.6% 3.2%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--line);
+      padding-bottom: 1.4%;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-pill {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2e4fd4, #4f35b8);
+      color: #fff;
+      font-weight: 800;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(46, 79, 212, 0.25);
+    }
+
+    .title-main {
+      font-size: clamp(20px, 2.2vw, 32px);
+      font-weight: 850;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .title-sub {
+      font-size: clamp(11px, 1.05vw, 15px);
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .header-tag {
+      background: var(--indigo-soft);
+      border: 1px solid var(--indigo-border);
+      color: var(--indigo);
+      font-weight: 700;
+      font-size: clamp(11px, 1vw, 14px);
+      padding: 7px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Top two-column row: Problem + Value */
+    .top-row {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 1.8%;
+      margin-top: 1.6%;
+    }
+
+    .panel {
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      padding: 1.8% 2.2%;
+      box-shadow: 0 6px 18px rgba(23, 28, 38, 0.04);
+    }
+
+    .panel-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: clamp(12px, 1.08vw, 15px);
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .label-rose { background: var(--rose-soft); color: var(--rose); border: 1px solid var(--rose-border); }
+    .label-teal { background: var(--teal-soft); color: var(--teal); border: 1px solid var(--teal-border); }
+    .label-indigo { background: var(--indigo-soft); color: var(--indigo); border: 1px solid var(--indigo-border); }
+
+    .bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: clamp(11.5px, 1.05vw, 15px);
+      line-height: 1.48;
+      color: var(--ink);
+    }
+
+    .bullets li strong {
+      color: var(--ink);
+    }
+
+    .value-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .metric-box {
+      background: var(--teal-soft);
+      border: 1px solid var(--teal-border);
+      border-radius: 11px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+
+    .metric-num {
+      font-size: clamp(16px, 1.55vw, 23px);
+      font-weight: 850;
+      color: var(--teal);
+      line-height: 1.15;
+    }
+
+    .metric-desc {
+      font-size: clamp(10px, 0.85vw, 12.5px);
+      color: var(--muted);
+      margin-top: 2px;
+      line-height: 1.25;
+    }
+
+    /* Bottom main panel: Solution Loop */
+    .solution-panel {
+      background: var(--paper);
+      border: 1.5px solid var(--indigo-border);
+      border-radius: 16px;
+      padding: 1.7% 2.1%;
+      margin-top: 1.5%;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 8px 22px rgba(46, 79, 212, 0.06);
+    }
+
+    .sol-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .division-badge {
+      font-size: clamp(10.5px, 0.92vw, 13px);
+      color: var(--amber);
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .flow-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+      align-items: stretch;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .step-card {
+      background: #fbfaf7;
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .step-card.highlight {
+      background: var(--indigo-soft);
+      border-color: var(--indigo-border);
+    }
+
+    .step-num {
+      font-size: clamp(10.5px, 0.88vw, 12.5px);
+      font-weight: 800;
+      color: var(--indigo);
+      margin-bottom: 4px;
+    }
+
+    .step-title {
+      font-size: clamp(13px, 1.22vw, 18px);
+      font-weight: 850;
+      margin-bottom: 6px;
+      line-height: 1.2;
+    }
+
+    .step-body {
+      font-size: clamp(10.5px, 0.95vw, 13.5px);
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .step-role {
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--line);
+      font-size: clamp(10px, 0.84vw, 12px);
+      font-weight: 700;
+      color: var(--amber);
+    }
+
+    .arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(16px, 1.5vw, 22px);
+      font-weight: 900;
+      color: var(--indigo);
+    }
+
+    /* Footer: First minimal cut */
+    .footer-strip {
+      margin-top: 1.2%;
+      background: #171c26;
+      color: #f6f3ec;
+      border-radius: 12px;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: clamp(11px, 0.98vw, 14px);
+    }
+
+    .footer-strip strong { color: #ffd43b; }
+    .footer-note { color: #b6c0d2; font-size: clamp(10px, 0.88vw, 12.5px); white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <section class="slide">
+    <header class="header">
+      <div class="brand">
+        <div class="logo-pill">杨</div>
+        <div>
+          <h1 class="title-main">老杨背单词 · 从「如听天书」到美剧单集攻坚</h1>
+          <p class="title-sub">只做 3 个核心功能：自有剧集乱序背词 × 科学进度磨耳朵 × 经典小说/电影顿悟精学</p>
+        </div>
+      </div>
+      <div class="header-tag">第 1 步 · 解题思路汇报</div>
+    </header>
+
+    <div class="top-row">
+      <div class="panel">
+        <div class="panel-label label-rose">① 这次想解决什么问题？</div>
+        <ul class="bullets">
+          <li><strong>手写笔记吃灰</strong>：看美剧（如《生活大爆炸 S1E1》）手抄了一页页生词短语，转进传统软件太麻烦。</li>
+          <li><strong>背词只记顺序</strong>：普通背词软件按固定顺序出词，大脑记住的是位置，换到真句子里立刻懵。</li>
+          <li><strong>一关字幕“如听天书”</strong>：缺从慢到快、拆解连读吞音的科学听力进度，瞎听原声只当白噪音。</li>
+          <li><strong>顽固词短语背十遍仍忘</strong>：干背孤立中文标签没画面感，急需中国人熟悉的小说/电影台词点破。</li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <div class="panel-label label-teal">② 为什么要解决 / 真实价值？</div>
+        <ul class="bullets">
+          <li><strong>告别“双语字幕假努力”与“制卡陷阱”</strong>：把每天 <strong>15–25 分钟</strong>碎片时间全部花在真正提分上。</li>
+          <li><strong>4 周 &amp; 3 个月客观可检验目标</strong>（抽测 10 段无中文字幕对话复述大意，不做自嗨打分）：</li>
+        </ul>
+        <div class="value-metrics">
+          <div class="metric-box">
+            <div class="metric-num">≥ 90%</div>
+            <div class="metric-desc">4 周单集词库彻底乱序<br/>3 秒内快反应秒懂</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-num">≥ 7/10</div>
+            <div class="metric-desc">4 周关中字重看 S1E1<br/>3 个月新剧抽测听懂</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-num">≤ 1 分钟</div>
+            <div class="metric-desc">拍 1 页手写美剧笔记<br/>识别确认直接入库</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="solution-panel">
+      <div class="sol-head">
+        <div class="panel-label label-indigo" style="margin-bottom:0">③ 我们的解题思路（腾讯云个人全栈 + 安卓全屏自动热更新 App）</div>
+        <div class="division-badge">分工底线：洗牌 / 遗忘曲线 / 计时判分 / 永久缓存放代码 · AI 只做识字、精学解释与短句编排</div>
+      </div>
+
+      <div class="flow-grid">
+        <div class="step-card">
+          <div>
+            <div class="step-num">入口 · 零摩擦采集</div>
+            <div class="step-title">📷 拍笔记本建剧集库</div>
+            <div class="step-body">拍下《生活大爆炸 S1E1》手写页 → AI 识别英文单词/短语并纠偏 → 弹「一眼确认卡」15 秒核对入库，存腾讯云永不丢。</div>
+          </div>
+          <div class="step-role">AI：视觉识字 + 保留原备注并补美剧中文</div>
+        </div>
+
+        <div class="arrow">→</div>
+
+        <div class="step-card highlight">
+          <div>
+            <div class="step-num">核心 1 · 破除顺序依赖</div>
+            <div class="step-title">⚡ 剧集彻底乱序刷词</div>
+            <div class="step-body">真随机洗牌 + 3 秒主动回忆反应计时 + 错词本轮随机杀回马枪；FSRS 算法自动抓出反复忘的“黑洞词”。</div>
+          </div>
+          <div class="step-role">代码：真随机洗牌 + FSRS 遗忘调度</div>
+        </div>
+
+        <div class="arrow">→</div>
+
+        <div class="step-card">
+          <div>
+            <div class="step-num">核心 2 · 制造顿悟记忆</div>
+            <div class="step-title">🔍 小说/电影顿悟精学</div>
+            <div class="step-body">难词/短语一键出底层意象 + 真实经典名句（严禁胡编）+ 3–5 条中国人熟悉影视/俗语情境例句，永久缓存秒开。</div>
+          </div>
+          <div class="step-role">AI：DeepSeek 一次生成，SQLite 永久复用</div>
+        </div>
+
+        <div class="arrow">→</div>
+
+        <div class="step-card highlight">
+          <div>
+            <div class="step-num">核心 3 · 打破如听天书</div>
+            <div class="step-title">🎧 Lv.1→Lv.4 科学磨耳</div>
+            <div class="step-body">慢速音词绑定 → 高频连读拆解（客观题≥80%通关）→ 常速单句 → 整段裸听；把本集词库直接编成拟真配音短句！</div>
+          </div>
+          <div class="step-role">代码+语音：闯关判分 + 拟真配音 + 点词反哺</div>
+        </div>
+      </div>
+
+      <div class="footer-strip">
+        <div><strong>最小第一步切口：</strong>先用老杨今晚实拍的 1–3 页《生活大爆炸 S1E1》手写笔记 + 真实 DeepSeek Key 跑通视觉识字、防幻觉精学与语音探针，落地 1 条完整闭环再原地热更新上线。</div>
+        <div class="footer-note">安全：个人长口令 + IP 限速 + 每日 AI 限额</div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

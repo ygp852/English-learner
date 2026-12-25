@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <defs>
+    <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2e4fd4"/>
+      <stop offset="100%" stop-color="#4f35b8"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#171c26" flood-opacity="0.06"/>
+    </filter>
+    <style>
+      .f { font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", "WenQuanYi Micro Hei", sans-serif; }
+      .title { font-size: 40px; font-weight: 800; fill: #171c26; }
+      .sub { font-size: 20px; font-weight: 500; fill: #525d70; }
+      .pillText { font-size: 19px; font-weight: 700; }
+      .h2 { font-size: 24px; font-weight: 800; fill: #171c26; }
+      .body { font-size: 20px; fill: #2b3342; }
+      .muted { font-size: 17px; fill: #525d70; }
+      .bold { font-weight: 800; fill: #171c26; }
+      .metricNum { font-size: 32px; font-weight: 800; fill: #0b7a62; }
+      .metricDesc { font-size: 16px; fill: #495668; }
+      .stepTag { font-size: 16px; font-weight: 800; fill: #2e4fd4; }
+      .stepTitle { font-size: 24px; font-weight: 800; fill: #171c26; }
+      .stepBody { font-size: 18px; fill: #424d5e; }
+      .roleText { font-size: 16px; font-weight: 700; fill: #b45309; }
+      .footText { font-size: 19px; fill: #f6f3ec; }
+    </style>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1920" height="1080" fill="#f6f3ec"/>
+
+  <!-- Header -->
+  <rect x="64" y="42" width="60" height="60" rx="16" fill="url(#logoGrad)"/>
+  <text x="94" y="84" text-anchor="middle" class="f" font-size="30" font-weight="800" fill="#ffffff">杨</text>
+  <text x="144" y="72" class="f title">老杨背单词 · 从「如听天书」到美剧单集攻坚</text>
+  <text x="144" y="102" class="f sub">只保留 3 个核心功能：自有剧集乱序背词 × 科学进度磨耳朵 × 经典小说/电影顿悟精学</text>
+
+  <rect x="1616" y="48" width="240" height="44" rx="22" fill="#eef2ff" stroke="#c5d1fa" stroke-width="2"/>
+  <text x="1736" y="77" text-anchor="middle" class="f pillText" fill="#2e4fd4">第 1 步 · 解题思路汇报</text>
+  <line x1="64" y1="122" x2="1856" y2="122" stroke="#e4ddd0" stroke-width="2.5"/>
+
+  <!-- Row 1 Left: Problem -->
+  <rect x="64" y="146" width="900" height="316" rx="20" fill="#ffffff" stroke="#e4ddd0" stroke-width="2" filter="url(#cardShadow)"/>
+  <rect x="94" y="170" width="276" height="38" rx="19" fill="#fff0f0" stroke="#ffc9c9" stroke-width="1.5"/>
+  <text x="232" y="196" text-anchor="middle" class="f pillText" fill="#c92a2a">① 这次想解决什么问题？</text>
+
+  <text x="96" y="246" class="f body"><tspan class="bold">• 手写笔记吃灰：</tspan>看美剧（如《生活大爆炸 S1E1》）手抄生词短语，录进软件太麻烦。</text>
+  <text x="96" y="294" class="f body"><tspan class="bold">• 背词只记顺序：</tspan>普通软件固定顺序出词，大脑记住的是位置，换到真句子就懵。</text>
+  <text x="96" y="342" class="f body"><tspan class="bold">• 关字幕“如听天书”：</tspan>缺从慢到快、拆连读吞音的科学进度，瞎听原声只当白噪音。</text>
+  <text x="96" y="390" class="f body"><tspan class="bold">• 难词短语背十遍仍忘：</tspan>干背孤立中文无画面，急需熟悉的小说/电影台词点破。</text>
+  <text x="96" y="434" class="f muted">现状痛点：长期卡在“看字幕懂、关字幕聋”的中式哑巴英语停滞区。</text>
+
+  <!-- Row 1 Right: Value -->
+  <rect x="990" y="146" width="866" height="316" rx="20" fill="#ffffff" stroke="#e4ddd0" stroke-width="2" filter="url(#cardShadow)"/>
+  <rect x="1020" y="170" width="290" height="38" rx="19" fill="#e6f8f3" stroke="#a3e4d3" stroke-width="1.5"/>
+  <text x="1165" y="196" text-anchor="middle" class="f pillText" fill="#0b7a62">② 为什么要解决 / 核心价值？</text>
+
+  <text x="1022" y="246" class="f body"><tspan class="bold">• 告别假努力与制卡陷阱：</tspan>每天 <tspan class="bold">15–25 分钟</tspan> 碎片时间全花在真提分动作上。</text>
+  <text x="1022" y="290" class="f body"><tspan class="bold">• 客观可检验验收：</tspan>抽测 10 段无中字对话复述大意，拒绝纯主观自嗨。</text>
+
+  <!-- 3 Value Metric Cards -->
+  <rect x="1022" y="318" width="256" height="118" rx="14" fill="#e6f8f3" stroke="#a3e4d3" stroke-width="1.5"/>
+  <text x="1150" y="362" text-anchor="middle" class="f metricNum">≥ 90%</text>
+  <text x="1150" y="394" text-anchor="middle" class="f metricDesc">4 周单集词库彻底乱序</text>
+  <text x="1150" y="418" text-anchor="middle" class="f metricDesc">3 秒内快反应秒懂</text>
+
+  <rect x="1296" y="318" width="256" height="118" rx="14" fill="#e6f8f3" stroke="#a3e4d3" stroke-width="1.5"/>
+  <text x="1424" y="362" text-anchor="middle" class="f metricNum">≥ 7/10</text>
+  <text x="1424" y="394" text-anchor="middle" class="f metricDesc">4 周关中字重看 S1E1</text>
+  <text x="1424" y="418" text-anchor="middle" class="f metricDesc">3 个月同类新剧听懂</text>
+
+  <rect x="1570" y="318" width="256" height="118" rx="14" fill="#e6f8f3" stroke="#a3e4d3" stroke-width="1.5"/>
+  <text x="1698" y="362" text-anchor="middle" class="f metricNum">≤ 1 分钟</text>
+  <text x="1698" y="394" text-anchor="middle" class="f metricDesc">拍 1 页手写美剧笔记</text>
+  <text x="1698" y="418" text-anchor="middle" class="f metricDesc">识别确认直接入库</text>
+
+  <!-- Row 2: Solution Container -->
+  <rect x="64" y="486" width="1792" height="552" rx="22" fill="#ffffff" stroke="#c5d1fa" stroke-width="2.5" filter="url(#cardShadow)"/>
+
+  <rect x="94" y="512" width="590" height="40" rx="20" fill="#eef2ff" stroke="#c5d1fa" stroke-width="1.5"/>
+  <text x="389" y="539" text-anchor="middle" class="f pillText" fill="#2e4fd4">③ 我们的解题思路（腾讯云个人全栈 + 安卓全屏热更新 App）</text>
+
+  <rect x="1096" y="512" width="730" height="40" rx="20" fill="#fef6e7" stroke="#f8d48b" stroke-width="1.5"/>
+  <text x="1461" y="538" text-anchor="middle" class="f roleText">分工底线：洗牌/FSRS/判分/缓存放代码 · AI 只做识字、精学与短句编排</text>
+
+  <!-- Step 1 -->
+  <rect x="94" y="574" width="390" height="350" rx="16" fill="#fbfaf7" stroke="#e4ddd0" stroke-width="2"/>
+  <text x="120" y="608" class="f stepTag">入口 · 零摩擦采集</text>
+  <text x="120" y="646" class="f stepTitle">拍笔记本建剧集库</text>
+  <text x="120" y="688" class="f stepBody">• 拍下《生活大爆炸 S1E1》手写页</text>
+  <text x="120" y="722" class="f stepBody">• 自动拆出单词与短语并拼写纠偏</text>
+  <text x="120" y="756" class="f stepBody">• 弹「一眼确认卡」15 秒微调入库</text>
+  <text x="120" y="790" class="f stepBody">• 全部存个人腾讯云数据库永不丢</text>
+  <line x1="120" y1="846" x2="458" y2="846" stroke="#e4ddd0" stroke-dasharray="6,5" stroke-width="1.5"/>
+  <text x="120" y="880" class="f roleText">AI 负责：视觉识字 + 保留原备注并</text>
+  <text x="120" y="904" class="f roleText">自动补全音标与美剧地道中文</text>
+
+  <!-- Arrow 1 -->
+  <text x="513" y="762" text-anchor="middle" class="f" font-size="38" font-weight="900" fill="#2e4fd4">→</text>
+
+  <!-- Step 2 -->
+  <rect x="542" y="574" width="390" height="350" rx="16" fill="#eef2ff" stroke="#c5d1fa" stroke-width="2"/>
+  <text x="568" y="608" class="f stepTag">核心 1 · 破除顺序依赖</text>
+  <text x="568" y="646" class="f stepTitle">剧集彻底乱序刷词</text>
+  <text x="568" y="688" class="f stepBody">• 按剧集彻底真随机洗牌防背位置</text>
+  <text x="568" y="722" class="f stepBody">• 主动回忆看英反应中（3 秒计时）</text>
+  <text x="568" y="756" class="f stepBody">• 错词本轮随机插队杀回马枪</text>
+  <text x="568" y="790" class="f stepBody">• FSRS 自动标出反复忘的黑洞词</text>
+  <line x1="568" y1="846" x2="906" y2="846" stroke="#c5d1fa" stroke-dasharray="6,5" stroke-width="1.5"/>
+  <text x="568" y="880" class="f roleText">代码负责：加密洗牌 + FSRS 遗忘</text>
+  <text x="568" y="904" class="f roleText">调度 + 自动推送黑洞词进精学</text>
+
+  <!-- Arrow 2 -->
+  <text x="961" y="762" text-anchor="middle" class="f" font-size="38" font-weight="900" fill="#2e4fd4">→</text>
+
+  <!-- Step 3 -->
+  <rect x="990" y="574" width="390" height="350" rx="16" fill="#fbfaf7" stroke="#e4ddd0" stroke-width="2"/>
+  <text x="1016" y="608" class="f stepTag">核心 2 · 制造顿悟记忆</text>
+  <text x="1016" y="646" class="f stepTitle">小说/电影顿悟精学</text>
+  <text x="1016" y="688" class="f stepBody">• 任意难词/短语一键点开顿悟精学</text>
+  <text x="1016" y="722" class="f stepBody">• 核心意象 + 真实经典名句(防编造)</text>
+  <text x="1016" y="756" class="f stepBody">• 3–5 条熟悉电影/小说/俗语情境句</text>
+  <text x="1016" y="790" class="f stepBody">• 一次生成永久落盘缓存，秒开免费</text>
+  <line x1="1016" y1="846" x2="1354" y2="846" stroke="#e4ddd0" stroke-dasharray="6,5" stroke-width="1.5"/>
+  <text x="1016" y="880" class="f roleText">AI 负责：DeepSeek 按需生成双层防</text>
+  <text x="1016" y="904" class="f roleText">幻觉精学卡片，存数据库永久复用</text>
+
+  <!-- Arrow 3 -->
+  <text x="1409" y="762" text-anchor="middle" class="f" font-size="38" font-weight="900" fill="#2e4fd4">→</text>
+
+  <!-- Step 4 -->
+  <rect x="1438" y="574" width="390" height="350" rx="16" fill="#eef2ff" stroke="#c5d1fa" stroke-width="2"/>
+  <text x="1464" y="608" class="f stepTag">核心 3 · 打破如听天书</text>
+  <text x="1464" y="646" class="f stepTitle">Lv.1→Lv.4 科学磨耳</text>
+  <text x="1464" y="688" class="f stepBody">• Lv.1 慢速音词 → Lv.2 连读客观拆解</text>
+  <text x="1464" y="722" class="f stepBody">• Lv.3 常速单句 → Lv.4 整段无字裸听</text>
+  <text x="1464" y="756" class="f stepBody">• 自有剧集词库一键编成拟真磨耳句</text>
+  <text x="1464" y="790" class="f stepBody">• 揭晓字幕后听漏词一键反哺进词库</text>
+  <line x1="1464" y1="846" x2="1802" y2="846" stroke="#c5d1fa" stroke-dasharray="6,5" stroke-width="1.5"/>
+  <text x="1464" y="880" class="f roleText">代码+语音：闯关判分 + 微软拟真</text>
+  <text x="1464" y="904" class="f roleText">配音缓存 + 双向回流闭环</text>
+
+  <!-- Footer Strip -->
+  <rect x="94" y="948" width="1734" height="66" rx="14" fill="#171c26"/>
+  <text x="122" y="988" class="f footText">
+    <tspan font-weight="800" fill="#ffd43b">最小第一步切口：</tspan>先拿老杨今晚实拍的 1–3 页《生活大爆炸 S1E1》笔记 + DeepSeek Key 跑通识字、精学与语音探针，落地闭环后热更新上线
+  </text>
+  <text x="1800" y="988" text-anchor="end" class="f" font-size="16" fill="#b6c0d2">个人长口令 + IP 限速 + 日限额防盗刷</text>
+</svg>
