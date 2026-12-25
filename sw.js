@@ -1,6 +1,6 @@
 // 老杨背单词 Service Worker
 // 策略：静态核心资源采用 Network-First（联网自动同步最新版本，断网无缝离线运行）
-const CACHE_NAME = 'lexispark-cache-v1.3.0';
+const CACHE_NAME = 'lexispark-cache-v1.3.1';
 
 const APP_SHELL = [
   './',
@@ -60,7 +60,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
 
   // API 查词接口与跨域请求直接走网络，不做静态缓存拦截
-  if (url.origin !== self.location.origin || url.pathname.startsWith('/api/')) {
+  if (url.origin !== self.location.origin || url.pathname.includes('/api/')) {
     return;
   }
 

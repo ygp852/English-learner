@@ -11,7 +11,7 @@ window.LexiApp = window.LexiApp || {};
       return false;
     }
     try {
-      const res = await fetch('/api/health', { method: 'GET' });
+      const res = await fetch('./api/health', { method: 'GET' });
       localServerAvailable = res.ok;
     } catch (_) {
       localServerAvailable = false;
@@ -36,7 +36,7 @@ window.LexiApp = window.LexiApp || {};
 
   // Tier 1: 本地 server.py 批量有道词典查询（带音标+分条词性中文释义）
   async function lookupBatchViaServer(words) {
-    const res = await fetch('/api/lookup-batch', {
+    const res = await fetch('./api/lookup-batch', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ words })
