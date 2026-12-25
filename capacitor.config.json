@@ -1,0 +1,20 @@
+{
+  "appId": "com.laoyang.englishlearner",
+  "appName": "老杨背单词",
+  "webDir": "www",
+  "backgroundColor": "#faf8f4",
+  "android": {
+    "backgroundColor": "#faf8f4",
+    "allowMixedContent": true,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  },
+  "server": {
+    "url": "http://124.220.175.49/english/",
+    "cleartext": true,
+    "androidScheme": "http",
+    "allowNavigation": [
+      "124.220.175.49"
+    ]
+  }
+}
