@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>老杨背单词 · 核心原型（科学磨耳朵 &amp; 顿悟精学）</title>
+  <link rel="stylesheet" href="../tokens.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #e9e7e2;
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    .proto-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 12px;
+      background: rgba(24, 26, 31, 0.92);
+      color: #f8fafc;
+      font-size: 12px;
+      flex-wrap: wrap;
+    }
+    .proto-pill-group {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 3px;
+      border-radius: 10px;
+      gap: 2px;
+    }
+    .proto-btn {
+      border: 0;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .proto-btn.is-active { background: #ffffff; color: #181a1f; font-weight: 600; }
+
+    .stage { display: flex; justify-content: center; padding: 16px 12px 32px; }
+    .phone {
+      width: 100%;
+      max-width: 390px;
+      min-height: 760px;
+      background: var(--bg-canvas);
+      border-radius: 28px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.16);
+      border: 1px solid var(--border-hairline);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 16px 10px;
+    }
+    .page-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .page-sub {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      margin-top: 2px;
+    }
+
+    .content {
+      flex: 1;
+      padding: 4px 16px 104px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .view { display: none; flex-direction: column; gap: 14px; }
+    .view.is-active { display: flex; }
+
+    /* 科学听力总览 + 推荐当前下一关 */
+    .ladder-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .lv-chip {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-control);
+      padding: 10px 8px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+    }
+    .lv-chip.is-current {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .lv-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .lv-name { font-size: 12px; font-weight: 600; margin-top: 2px; white-space: nowrap; }
+    .lv-stat { font-size: 11px; color: var(--ink-muted); margin-top: 2px; }
+
+    /* 盲听连读 4 选 1 卡片 */
+    .audio-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-card);
+      padding: 16px;
+      box-shadow: var(--shadow-float);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+    }
+    .audio-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 16px;
+      bottom: 16px;
+      width: var(--spine-width);
+      background: var(--accent);
+      border-radius: 0 3px 3px 0;
+    }
+    .audio-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+    .speed-group { display: inline-flex; gap: 6px; }
+    .speed-btn {
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-canvas);
+      color: var(--ink-secondary);
+      border-radius: var(--radius-inner);
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .speed-btn.is-active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .play-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .play-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 0;
+      background: var(--accent-solid);
+      color: var(--accent-on);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform var(--dur-fast) var(--ease-out);
+    }
+    .play-circle:active { transform: scale(0.97); }
+    .sentence-blank {
+      font-family: var(--font-en);
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--ink-primary);
+    }
+    .blank-slot {
+      display: inline-block;
+      min-width: 68px;
+      border-bottom: 2px solid var(--accent);
+      text-align: center;
+      color: var(--accent);
+      padding: 0 4px;
+    }
+
+    /* 整卡即选项（无小圆圈 Radio，纯白块浮于纸底） */
+    .opt-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .opt-card {
+      min-height: 48px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-control);
+      padding: 12px;
+      font-family: var(--font-en);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      transition: transform var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
+    }
+    .opt-card:active { transform: scale(0.97); }
+    .opt-card.is-right {
+      border-color: var(--ok);
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+    .opt-card.is-wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .decode-bar {
+      padding-top: 12px;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+    }
+    .decode-bar strong { color: var(--ink-primary); }
+
+    /* 我的剧集磨耳关 */
+    .ep-audio-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-panel);
+      padding: 14px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .ep-audio-cta {
+      border: 0;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 12px;
+      border-radius: var(--radius-inner);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* === Tab 3：顿悟精学卡片 === */
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-panel);
+      padding: 4px 8px 4px 12px;
+      box-shadow: var(--shadow-card);
+    }
+    .search-box input {
+      border: 0;
+      outline: none;
+      background: transparent;
+      flex: 1;
+      font-size: 14px;
+      min-height: 40px;
+      color: var(--ink-primary);
+    }
+    .search-go {
+      border: 0;
+      background: var(--accent-solid);
+      color: var(--accent-on);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: var(--radius-inner);
+      cursor: pointer;
+    }
+
+    .deep-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-card);
+      padding: 18px 16px;
+      box-shadow: var(--shadow-float);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .deep-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .deep-word {
+      font-family: var(--font-en);
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .deep-core {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--ink-primary);
+      padding-left: 12px;
+      border-left: 3px solid var(--accent);
+    }
+    .deep-sec-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .tag-演绎 {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .ex-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .ex-item {
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .ex-item:last-child { border-bottom: 0; padding-bottom: 0; }
+    .ex-en {
+      font-family: var(--font-en);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      line-height: 1.45;
+    }
+    .ex-zh {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      margin-top: 3px;
+      line-height: 1.5;
+    }
+    .ex-tip {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+    .note-area {
+      width: 100%;
+      min-height: 62px;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-control);
+      padding: 10px 12px;
+      background: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-size: 13px;
+      line-height: 1.5;
+      resize: vertical;
+    }
+
+    /* 底部 3 Tab */
+    .dock-wrap {
+      position: absolute;
+      left: var(--dock-margin);
+      right: var(--dock-margin);
+      bottom: var(--dock-margin);
+      z-index: 20;
+    }
+    .dock {
+      background: var(--bg-surface);
+      border-radius: var(--dock-radius);
+      padding: 6px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      box-shadow: var(--shadow-float);
+      border: 1px solid var(--border-hairline);
+    }
+    [data-theme="studio"] .dock {
+      box-shadow: none;
+      border-width: 1px 0 0 0;
+      padding: 6px 8px 10px;
+    }
+    .tab-btn {
+      min-height: 48px;
+      border: 0;
+      background: transparent;
+      border-radius: 16px;
+      color: var(--ink-muted);
+      font-size: 12px;
+      font-weight: 500;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+    }
+    [data-theme="studio"] .tab-btn { border-radius: 8px; }
+    .tab-btn.is-active {
+      color: var(--accent);
+      background: var(--accent-soft);
+      font-weight: 600;
+    }
+    [data-theme="studio"] .tab-btn.is-active { background: transparent; }
+  </style>
+</head>
+<body>
+  <div class="proto-bar">
+    <div class="proto-pill-group">
+      <button class="proto-btn is-active" data-set-theme="journal">风格 A · 剧本手账（推荐）</button>
+      <button class="proto-btn" data-set-theme="studio">风格 B · 听辨工作台</button>
+    </div>
+    <div class="proto-pill-group">
+      <button class="proto-btn is-active" data-set-tab="listen">磨耳朵</button>
+      <button class="proto-btn" data-set-tab="deep">顿悟精学</button>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="phone" id="appRoot">
+      <header class="topbar">
+        <div>
+          <div class="page-title" id="topTitle">科学磨耳朵</div>
+          <div class="page-sub tabular-nums" id="topSub">主线已通关 3 / 12 关 · 推荐继续 Lv.2 第 1 关</div>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- 磨耳朵视图 -->
+        <section class="view is-active" id="tab-listen">
+          <div class="ladder-strip tabular-nums">
+            <div class="lv-chip">
+              <div class="lv-num">Lv.1</div>
+              <div class="lv-name">音词绑定</div>
+              <div class="lv-stat">3/3 已通</div>
+            </div>
+            <div class="lv-chip is-current">
+              <div class="lv-num">Lv.2</div>
+              <div class="lv-name">高频连读</div>
+              <div class="lv-stat">进行中</div>
+            </div>
+            <div class="lv-chip">
+              <div class="lv-num">Lv.3</div>
+              <div class="lv-name">常速盲听</div>
+              <div class="lv-stat">0/3</div>
+            </div>
+            <div class="lv-chip">
+              <div class="lv-num">Lv.4</div>
+              <div class="lv-name">整段裸听</div>
+              <div class="lv-stat">0/3</div>
+            </div>
+          </div>
+
+          <div class="audio-card">
+            <div class="audio-top tabular-nums">
+              <span>Lv.2 第 1 关 · 句 2 / 6</span>
+              <div class="speed-group">
+                <button class="speed-btn is-active">1.0x 原速</button>
+                <button class="speed-btn">0.8x 慢放</button>
+              </div>
+            </div>
+
+            <div class="play-row">
+              <button class="play-circle" aria-label="播放音频">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              </button>
+              <div class="sentence-blank">
+                I <span class="blank-slot" id="blankSlot">______</span> grab a coffee before the meeting.
+              </div>
+            </div>
+
+            <div class="decode-bar" id="decodeBar">
+              <strong>连读拆解：</strong>want to 在美剧常速里弱读成 <strong>wanna</strong>（/ˈwɑːnə/），t 音直接吞掉。点句子任意生词可免费查词入库。
+            </div>
+          </div>
+
+          <div class="opt-grid">
+            <button class="opt-card is-right" onclick="pickOpt(this, 'wanna', true)">wanna</button>
+            <button class="opt-card" onclick="pickOpt(this, 'went to', false)">went to</button>
+            <button class="opt-card" onclick="pickOpt(this, 'wonder', false)">wonder</button>
+            <button class="opt-card" onclick="pickOpt(this, 'won’t', false)">won’t</button>
+          </div>
+
+          <div class="ep-audio-card">
+            <div>
+              <div style="font-size:15px;font-weight:600">生活大爆炸 S01·E01 专属磨耳</div>
+              <div class="page-sub tabular-nums">10 句剧集高频词短句 · 真人级语音已缓存</div>
+            </div>
+            <button class="ep-audio-cta">立刻盲听</button>
+          </div>
+        </section>
+
+        <!-- 顿悟精学视图 -->
+        <section class="view" id="tab-deep">
+          <div class="search-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="color:var(--ink-muted)"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" value="cut someone some slack" aria-label="输入单词或短语精学" />
+            <button class="search-go">精学</button>
+          </div>
+
+          <article class="deep-card">
+            <div class="deep-head">
+              <div>
+                <div class="deep-word">cut someone some slack</div>
+                <div class="page-sub">短语 · 已永久缓存 · 来自 生活大爆炸 S01·E01</div>
+              </div>
+            </div>
+
+            <div class="deep-core">
+              <strong>底层意象：</strong>slack 是“松弛的绳子”。把勒得紧紧的绳子放宽一截，引申为“放人一马、别逼那么紧、多体谅一下”。
+            </div>
+
+            <div>
+              <div class="deep-sec-title">
+                <span>中国人秒懂的情境对标</span>
+                <span class="tag-演绎">情境演绎</span>
+              </div>
+              <div class="ex-list">
+                <div class="ex-item">
+                  <div class="ex-en">“Come on, cut him some slack. It’s his first day at the inn.”</div>
+                  <div class="ex-zh">“行啦，放他一马吧，人家第一天来客栈干活。”</div>
+                  <div class="ex-tip">像《武林外传》里白展堂替新人打圆场：别拿老手标准卡死新手。</div>
+                </div>
+                <div class="ex-item">
+                  <div class="ex-en">“Cut me some slack, I stayed up all night finishing this pitch.”</div>
+                  <div class="ex-zh">“饶了我吧，我通宵才把这版方案赶出来。”</div>
+                  <div class="ex-tip">加班被挑刺时最地道的口语回击，比 please forgive me 自然十倍。</div>
+                </div>
+                <div class="ex-item">
+                  <div class="ex-en">“You need to cut yourself some slack once in a while.”</div>
+                  <div class="ex-zh">“你也得偶尔放过自己，别老绷着一根弦。”</div>
+                  <div class="ex-tip">主语和宾语同人时，就是劝自己别太内耗。</div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="deep-sec-title"><span>高频搭配与避坑</span></div>
+              <div class="ex-zh">常见：cut me / him / yourself some slack；避坑：别和 slack off（摸鱼偷懒）搞混，前者是“给别人松绑”，后者是“自己松懈偷懒”。</div>
+            </div>
+
+            <div>
+              <div class="deep-sec-title"><span>老杨专属助记笔记</span><span style="font-size:11px;font-weight:400;color:var(--ink-muted)">永久保留</span></div>
+              <textarea class="note-area">slack = 松绳子。谢尔顿嘴太毒，莱纳德求他“松一松绳”。</textarea>
+            </div>
+          </article>
+        </section>
+      </main>
+
+      <nav class="dock-wrap" aria-label="主导航">
+        <div class="dock">
+          <button class="tab-btn" onclick="location.href='./proto-背单词主屏.html'">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6"/></svg>
+            背单词
+          </button>
+          <button class="tab-btn is-active" id="dockListen" data-set-tab="listen">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+            磨耳朵
+          </button>
+          <button class="tab-btn" id="dockDeep" data-set-tab="deep">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            精学
+          </button>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <script>
+    const root = document.getElementById('appRoot');
+    document.querySelectorAll('[data-set-theme]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-set-theme]').forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        if (btn.dataset.setTheme === 'studio') root.setAttribute('data-theme', 'studio');
+        else root.removeAttribute('data-theme');
+      });
+    });
+
+    function switchTab(tab) {
+      document.getElementById('tab-listen').classList.toggle('is-active', tab === 'listen');
+      document.getElementById('tab-deep').classList.toggle('is-active', tab === 'deep');
+      document.getElementById('dockListen').classList.toggle('is-active', tab === 'listen');
+      document.getElementById('dockDeep').classList.toggle('is-active', tab === 'deep');
+      document.querySelectorAll('[data-set-tab].proto-btn').forEach(b => b.classList.toggle('is-active', b.dataset.setTab === tab));
+      document.getElementById('topTitle').textContent = tab === 'listen' ? '科学磨耳朵' : '顿悟精学';
+      document.getElementById('topSub').textContent = tab === 'listen'
+        ? '主线已通关 3 / 12 关 · 推荐继续 Lv.2 第 1 关'
+        : '共 71 词 · 已缓存 18 张精学卡';
+    }
+    document.querySelectorAll('[data-set-tab]').forEach(el => {
+      el.addEventListener('click', () => switchTab(el.dataset.setTab));
+    });
+    if (location.hash === '#deep') switchTab('deep');
+
+    function pickOpt(el, word, ok) {
+      document.querySelectorAll('.opt-card').forEach(c => c.classList.remove('is-right', 'is-wrong'));
+      el.classList.add(ok ? 'is-right' : 'is-wrong');
+      document.getElementById('blankSlot').textContent = word;
+    }
+  </script>
+</body>
+</html>

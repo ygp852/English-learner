@@ -1,0 +1,131 @@
+/* 老杨背单词 · 单源设计 Token（唯一代码级真源）
+ * 支持风格 A（默认：剧本手账 · 纸墨青松）与风格 B（data-theme="studio"：听辨工作台 · 极净青墨）
+ * 遵循：浅色通透、双轨高对比（WCAG >= 4.5:1）、同心圆角、无海外外链字体
+ */
+
+:root {
+  /* === 画布与表面层级（纯白可点块浮于浅中性纸底） === */
+  --bg-canvas: #f5f3ee;
+  --bg-surface: #ffffff;
+  --bg-subtle: #eceae3;
+  --bg-inset: #e5e2d9;
+
+  /* === 文字与图标层级 === */
+  --ink-primary: #181a1f;
+  --ink-secondary: #525866;
+  --ink-muted: #767d8c;
+
+  /* === 双轨强调色（前景文字/图标 vs 实底按钮，确保 >= 4.5:1） === */
+  --accent: #0f5c52;
+  --accent-solid: #0f5c52;
+  --accent-solid-hover: #0b4a42;
+  --accent-on: #ffffff;
+  --accent-soft: #e6f2f0;
+
+  /* === 语义色（克制使用：顽固警报 / 掌握达标 / 遗忘警示） === */
+  --warn: #a64b00;
+  --warn-soft: #fdf0e1;
+  --ok: #146c43;
+  --ok-soft: #e7f6ee;
+  --danger: #b42318;
+  --danger-soft: #feeceb;
+
+  /* === 边框与内描边 === */
+  --border-hairline: rgba(24, 26, 31, 0.08);
+  --border-strong: rgba(24, 26, 31, 0.16);
+  --media-ring: rgba(0, 0, 0, 0.08);
+
+  /* === 多层极淡阴影（阴影管纵深，边框管结构） === */
+  --shadow-card: 0 1px 2px rgba(24, 26, 31, 0.04), 0 8px 24px rgba(24, 26, 31, 0.05);
+  --shadow-float: 0 2px 6px rgba(24, 26, 31, 0.06), 0 14px 32px rgba(24, 26, 31, 0.09);
+
+  /* === 同心圆角（外 = 内 + padding） === */
+  --radius-card: 20px;     /* 配合 padding: 12px -> 内元素 8px */
+  --radius-panel: 16px;    /* 配合 padding: 8px  -> 内元素 8px */
+  --radius-control: 12px;
+  --radius-inner: 8px;
+  --radius-pill: 999px;
+
+  /* === 间距与安全热区 === */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --touch-min: 44px;
+
+  /* === 国内无阻系统字体栈 === */
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-en: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+
+  /* === 动效曲线与时长 === */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --dur-fast: 140ms;
+  --dur-mid: 200ms;
+
+  /* === 签名与底栏形态参数 === */
+  --spine-width: 3px;
+  --dock-radius: 22px;
+  --dock-margin: 12px;
+}
+
+/* === 风格 B：听辨工作台（极净青墨 · 结构清晰高对比） === */
+[data-theme="studio"] {
+  --bg-canvas: #f2f4f8;
+  --bg-surface: #ffffff;
+  --bg-subtle: #e7ebf2;
+  --bg-inset: #dce2ec;
+
+  --ink-primary: #0f172a;
+  --ink-secondary: #475569;
+  --ink-muted: #64748b;
+
+  --accent: #1d4ed8;
+  --accent-solid: #1e40af;
+  --accent-solid-hover: #1e3a8a;
+  --accent-on: #ffffff;
+  --accent-soft: #e8efff;
+
+  --warn: #b45309;
+  --warn-soft: #fef3c7;
+  --ok: #15803d;
+  --ok-soft: #dcfce7;
+  --danger: #be123c;
+  --danger-soft: #ffe4e6;
+
+  --border-hairline: rgba(15, 23, 42, 0.10);
+  --border-strong: rgba(15, 23, 42, 0.20);
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-float: 0 4px 16px rgba(15, 23, 42, 0.08);
+
+  --radius-card: 14px;
+  --radius-panel: 12px;
+  --radius-control: 10px;
+  --radius-inner: 6px;
+  --spine-width: 2px;
+  --dock-radius: 0px;
+  --dock-margin: 0px;
+}
+
+/* === 全局表单控件阻断系统默认蓝渗漏 === */
+input,
+textarea,
+select,
+button {
+  accent-color: var(--accent-solid);
+  caret-color: var(--accent-solid);
+  font-family: inherit;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
